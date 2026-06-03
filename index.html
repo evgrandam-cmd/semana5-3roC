@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papelópolis & PaperZone</title>
+    <style>
+        /* --- ESTILOS GENERALES (Estilo Anime / Manga Pop) --- */
+        :root {
+            --bg-color: #f0f0f8;
+            --main-yellow: #fff200;
+            --main-pink: #ff007f;
+            --main-cyan: #00f0ff;
+            --dark-purple: #1e1e2f;
+            --text-dark: #000000;
+            --border-style: 4px solid #000000;
+            --manga-shadow: 6px 6px 0px #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(var(--main-cyan) 10%, transparent 11%), radial-gradient(var(--main-pink) 10%, transparent 11%);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            padding-bottom: 50px;
+        }
+
+        /* --- FORMAS EXTRAÑAS Y SECCIONES --- */
+        header {
+            background: var(--main-yellow);
+            border-bottom: var(--border-style);
+            padding: 30px;
+            text-align: center;
+            transform: rotate(-1deg);
+            margin: 10px -10px;
+            box-shadow: var(--manga-shadow);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0px var(--main-pink), -3px -3px 0px var(--main-cyan);
+            -webkit-text-stroke: 2px black;
+            color: white;
+            display: inline-block;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            background: white;
+            padding: 5px 15px;
+            display: inline-block;
+            border: var(--border-style);
+            margin-top: 10px;
+            transform: rotate(2deg);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: var(--main-cyan);
+            color: black;
+            padding: 10px 20px;
+            text-decoration: none;
+            border: var(--border-style);
+            box-shadow: 4px 4px 0px #000;
+            font-weight: bold;
+            transition: 0.2s;
+            clip-path: polygon(0% 0%, 100% 0%, 90% 100%, 10% 100%);
+        }
+
+        .nav-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #000;
+            background: var(--main-pink);
+            color: white;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .comic-box {
+            background: white;
+            border: var(--border-style);
+            box-shadow: var(--manga-shadow);
+            padding: 30px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        /* Formas extrañas con clip-path */
+        #materiales {
+            clip-path: polygon(0 2%, 100% 0, 98% 95%, 2% 100%);
+            background: #ffffff;
+        }
+
+        #ubicacion {
+            clip-path: polygon(2% 0%, 100% 4%, 95% 100%, 0% 92%);
+            background: #ffffff;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            background: var(--main-pink);
+            color: white;
+            display: inline-block;
+            padding: 5px 20px;
+            border: var(--border-style);
+            transform: skew(-10deg);
+        }
+
+        /* --- DINÁMICA: MATERIALES (Filtros) --- */
+        .filter-container {
+            margin-bottom: 20px;
+        }
+        .filter-btn {
+            background: white;
+            border: var(--border-style);
+            padding: 8px 15px;
+            cursor: pointer;
+            margin-right: 10px;
+            font-weight: bold;
+            box-shadow: 3px 3px 0px #000;
+        }
+        .filter-btn.active {
+            background: var(--main-yellow);
+        }
+
+        .grid-materiales {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card-material {
+            border: var(--border-style);
+            padding: 15px;
+            background: var(--main-cyan);
+            box-shadow: 4px 4px 0px #000;
+            transition: 0.3s;
+        }
+        
+        .card-material.hidden {
+            display: none;
+        }
+
+        /* --- EVENTOS (Estilo Manga Panels) --- */
+        .manga-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) { .manga-grid { grid-template-columns: 1fr; } }
+
+        .event-panel {
+            border: var(--border-style);
+            padding: 20px;
+            min-height: 150px;
+        }
+        .panel-1 { background: var(--main-yellow); transform: rotate(-1deg); }
+        .panel-2 { background: var(--dark-purple); color: white; transform: rotate(1deg); }
+
+        /* --- DINÁMICA: UBICACIÓN (Selector de Sucursal) --- */
+        .sucursal-selector {
+            margin-bottom: 20px;
+        }
+        .sucursal-btn {
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            border: var(--border-style);
+            cursor: pointer;
+            background: white;
+            box-shadow: 4px 4px 0px #000;
+        }
+        .sucursal-btn.active {
+            background: var(--main-pink);
+            color: white;
+        }
+        .map-placeholder {
+            width: 100%;
+            height: 250px;
+            background: #eee;
+            border: var(--border-style);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Cuadrícula de fondo simulando mapa manga */
+        .map-placeholder::before {
+            content: "";
+            position: absolute;
+            width: 200%; height: 200%;
+            background-image: linear-gradient(#ccc 1px, transparent 1px), linear-gradient(90deg, #ccc 1px, transparent 1px);
+            background-size: 20px 20px;
+            transform: rotate(5deg);
+            opacity: 0.5;
+        }
+
+        /* --- CONTACTO --- */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: var(--border-style);
+            box-shadow: 4px 4px 0px #000;
+            font-size: 1rem;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            background: #fffdf0;
+        }
+        .submit-btn {
+            background: var(--main-pink);
+            color: white;
+            padding: 10px 30px;
+            border: var(--border-style);
+            box-shadow: 4px 4px 0px #000;
+            cursor: pointer;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+        .submit-btn:hover {
+            background: var(--main-yellow);
+            color: black;
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #000;
+        }
+
+        /* --- FOOTER / SLOGAN --- */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 40px;
+            background: #000;
+            color: white;
+            clip-path: polygon(0 30%, 100% 0%, 100% 100%, 0% 100%);
+        }
+
+        .slogan {
+            font-size: 2.5rem;
+            color: var(--main-yellow);
+            text-shadow: 2px 2px var(--main-pink);
+            font-style: italic;
+            margin-top: 15px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Papelópolis</h1>
+        <br>
+        <div class="subtitle">& sucursal: ⚡ PaperZone ⚡</div>
+    </header>
+
+    <nav>
+        <a href="#materiales" class="nav-btn">Materiales</a>
+        <a href="#eventos" class="nav-btn">Eventos Otaku</a>
+        <a href="#ubicacion" class="nav-btn">¿Dónde estamos?</a>
+        <a href="#contacto" class="nav-btn">Escríbenos</a>
+    </nav>
+
+    <div class="container">
+
+        <section id="materiales" class="comic-box">
+            <h2 class="section-title">Nuestros Materiales</h2>
+            <p style="margin-bottom: 15px;">¡Elige tu categoría de poder papeleril!</p>
+            
+            <div class="filter-container">
+                <button class="filter-btn active" onclick="filtrar('todos', this)">Todo</button>
+                <button class="filter-btn" onclick="filtrar('manga', this)">Manga/Dibujo</button>
+                <button class="filter-btn" onclick="filtrar('escolar', this)">Cute/Escolar</button>
+                <button class="filter-btn" onclick="filtrar('premium', this)">Premium</button>
+            </div>
+
+            <div class="grid-materiales">
+                <div class="card-material" data-cat="manga">
+                    <h3>Plumones Caligrafía</h3>
+                    <p>Tinta japonesa de alta duración.</p>
+                </div>
+                <div class="card-material" data-cat="manga">
+                    <h3>Cuadernos de Dibujo</h3>
+                    <p>Hojas gruesas anti-traspaso (180g).</p>
+                </div>
+                <div class="card-material" data-cat="escolar">
+                    <h3>Stickers Kawaii</h3>
+                    <p>Brillan en la oscuridad.</p>
+                </div>
+                <div class="card-material" data-cat="escolar">
+                    <h3>Plumas de Gel de Colores</h3>
+                    <p>Trazo ultra suave pastel.</p>
+                </div>
+                <div class="card-material" data-cat="premium">
+                    <h3>Acuarelas Profesionales</h3>
+                    <p>Pigmentos intensos de nivel dios.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="eventos" class="comic-box" style="background: #111; color: white; transform: rotate(0.5deg);">
+            <h2 class="section-title" style="background: var(--main-cyan); color: black;">Eventos Pop-Up</h2>
+            <div class="manga-grid">
+                <div class="event-panel panel-1">
+                    <h3 style="color: black; font-size: 1.8rem;">CONVENCIÓN ANIME 2026</h3>
+                    <p style="color: black;">Estaremos con stand completo en el centro de convenciones. ¡Ven disfrazado y llévate un regalo!</p>
+                </div>
+                <div class="event-panel panel-2">
+                    <h3 style="color: var(--main-pink); font-size: 1.5rem;">Taller Manga</h3>
+                    <p>Aprende a entintar tus propios paneles este sábado en PaperZone.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="ubicacion" class="comic-box">
+            <h2 class="section-title">Ubicación</h2>
+            <p style="margin-bottom: 15px;">¡Selecciona la base secreta que quieres visitar!</p>
+            
+            <div class="sucursal-selector">
+                <button id="btn-papelopolis" class="sucursal-btn active" onclick="cambiarMapa('papelopolis')">Papelópolis Matriz</button>
+                <button id="btn-paperzone" class="sucursal-btn" onclick="cambiarMapa('paperzone')">PaperZone Sucursal</button>
+            </div>
+
+            <div class="map-placeholder">
+                <span id="texto-mapa" style="z-index: 1; font-weight: bold; background: white; padding: 10px; border: 3px solid black;">
+                    📍 Av. Principal Otaku, #123 (Frente al Anime Café)
+                </span>
+            </div>
+        </section>
+
+        <section id="contacto" class="comic-box" style="transform: rotate(-0.5deg);">
+            <h2 class="section-title">Contacto Holo-Postal</h2>
+            <form id="contact-form" onsubmit="enviarMensaje(event)">
+                <div class="form-group">
+                    <label for="nombre">Tu Nombre de Héroe/Heroína:</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Usagi Tsukino">
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje o Pedido Especial:</label>
+                    <textarea id="mensaje" rows="4" required placeholder="¿Buscas algún material en específico? ¡Dinos aquí!"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">💥 Enviar Señal</button>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Papelópolis Corp. Todos los derechos reservados.</p>
+        <span class="slogan">“Todo empieza con una hoja”</span>
+    </footer>
+
+    <script>
+        // Función 1: Filtro de materiales dinámico
+        function filtrar(categoria, boton) {
+            // Cambiar clase activa en los botones
+            let botones = document.querySelectorAll('.filter-btn');
+            botones.forEach(btn => btn.classList.remove('active'));
+            boton.classList.add('active');
+
+            // Filtrar las tarjetas de materiales
+            let tarjetas = document.querySelectorAll('.card-material');
+            tarjetas.forEach(tarjeta => {
+                if (categoria === 'todos' || tarjeta.getAttribute('data-cat') === categoria) {
+                    tarjeta.classList.remove('hidden');
+                } else {
+                    tarjeta.classList.add('hidden');
+                }
+            });
+        }
+
+        // Función 2: Cambiar la ubicación dinámicamente según la sucursal
+        function cambiarMapa(sucursal) {
+            let btnP = document.getElementById('btn-papelopolis');
+            let btnZ = document.getElementById('btn-paperzone');
+            let textoMapa = document.getElementById('texto-mapa');
+
+            if (sucursal === 'papelopolis') {
+                btnP.classList.add('active');
+                btnZ.classList.remove('active');
+                textoMapa.innerHTML = "📍 Av. Principal Otaku, #123 (Frente al Anime Café)";
+            } else {
+                btnP.classList.remove('active');
+                btnZ.classList.add('active');
+                textoMapa.innerHTML = "⚡ Centro Comercial Shonen, Piso 2, Local 'PaperZone'";
+            }
+        }
+
+        // Función 3: Alerta animada al enviar formulario
+        function enviarMensaje(event) {
+            event.preventDefault();
+            let nombre = document.getElementById('nombre').value;
+            alert(`¡KABOOM! 💥 Gracias por escribirnos, ${nombre}. Tu mensaje ha viajado con éxito a la base de Papelópolis.`);
+            document.getElementById('contact-form').reset();
+        }
+    </script>
+</body>
+</html>
